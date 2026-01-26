@@ -1,0 +1,207 @@
+:root {
+    --bg-color: #0d1117;
+    --panel-bg: #161b22;
+    --accent: #58a6ff;
+    --text-primary: #c9d1d9;
+    --text-secondary: #8b949e;
+    --grid-line: #30363d;
+    --modal-bg: rgba(13, 17, 23, 0.95);
+
+    /* Tetromino Colors */
+    --color-i: #00f0f0;
+    --color-j: #0000f0;
+    --color-l: #f0a000;
+    --color-o: #f0f000;
+    --color-s: #00f000;
+    --color-t: #a000f0;
+    --color-z: #f00000;
+    --color-long: #ff00ff;
+    /* Custom 1x5 */
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+    background: radial-gradient(circle at center, #1c2128 0%, #0d1117 100%);
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid #30363d;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    padding: 20px;
+    border-radius: 10px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--grid-line);
+}
+
+.panel h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.board-container {
+    position: relative;
+    border: 2px solid var(--grid-line);
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    background-color: #000;
+}
+
+canvas {
+    display: block;
+}
+
+#game-canvas {
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 30px 30px;
+    /* Cell size */
+    width: 450px;
+    /* 15 * 30 */
+    height: 800px;
+    /* Converted for view height, but logical height is 40 units */
+    /* Wait, 40 * 30 = 1200px. That's too tall for most screens. */
+    /* We should scale it down via CSS or change cell size. */
+    /* Let's adjust logic. 15x40 is high aspect ratio. 
+       If we want it to fit in 800px height, cell size = 20px.
+       15 * 20 = 300px width.
+       40 * 20 = 800px height.
+       This is manageable. */
+    width: 300px;
+    height: 600px;
+}
+
+/* Update canvas internal resolution in JS to match CSS or use higher for retina */
+
+.score-box {
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.controls-hint {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: left;
+    width: 100%;
+}
+
+.controls-hint p {
+    margin: 5px 0;
+}
+
+/* Modal */
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: var(--panel-bg);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 30px rgba(88, 166, 255, 0.2);
+    min-width: 250px;
+}
+
+.modal-content h2 {
+    color: var(--accent);
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+#top-scores {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    text-align: left;
+}
+
+#top-scores li {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--grid-line);
+}
+
+input {
+    background: #0d1117;
+    border: 1px solid var(--grid-line);
+    color: white;
+    padding: 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+.restart-hint {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.key {
+    background: #30363d;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.8rem;
+}
