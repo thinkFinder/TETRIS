@@ -5,16 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Premium Tetris</title>
+    <!-- 스타일시트 로드 -->
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts (Outfit) 로드 -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <!-- 메인 게임 컨테이너 -->
     <div class="game-container">
-        <!-- Left Panel: Next Piece -->
+        <!-- 왼쪽 패널: 다음 블록 미리보기 -->
         <div class="panel left-panel">
             <h2>NEXT</h2>
             <canvas id="next-canvas" width="100" height="100"></canvas>
+
+            <!-- 조작법 안내 -->
             <div class="controls-hint">
                 <p>← → : Move</p>
                 <p>↑ : Rotate</p>
@@ -23,29 +28,44 @@
             </div>
         </div>
 
-        <!-- Center: Game Board -->
+        <!-- 중앙 패널: 게임 보드 -->
         <div class="board-container">
-            <canvas id="game-canvas" width="450" height="1200"></canvas>
-            <!-- 15x30px * 40x30px ?? No. 15 * 30 = 450. 40 * 30 = 1200. -->
+            <!-- 게임 렌더링 캔버스 (300x600) -->
+            <canvas id="game-canvas" width="300" height="600"></canvas>
+
+            <!-- 일시 정지 오버레이 (Pause Overlay) -->
+            <div id="pause-overlay" class="hidden">
+                <div class="pause-message">
+                    <h2>PAUSED</h2>
+                    <p>게임을 다시 시작하시려면<br>엔터를 눌러주세요</p>
+                </div>
+            </div>
+
+            <!-- 게임 오버 모달 (초기에는 hidden 클래스로 숨김) -->
             <div id="game-over-modal" class="modal hidden">
                 <div class="modal-content">
                     <h2 id="modal-title">GAME OVER</h2>
                     <p id="final-score">Score: 0</p>
+
+                    <!-- Top 5 진입 시 나타나는 이름 입력 폼 -->
                     <div id="high-score-entry" class="hidden">
                         <p>New High Score!</p>
                         <input type="text" id="player-name" placeholder="Enter Name" maxlength="10">
                         <button id="save-score-btn">Save</button>
                     </div>
+
+                    <!-- Top 5 리스트 표시 영역 -->
                     <div id="high-score-list">
                         <h3>TOP 5</h3>
                         <ul id="top-scores"></ul>
                     </div>
+
                     <p class="restart-hint">Press <span class="key">ENTER</span> to Restart</p>
                 </div>
             </div>
         </div>
 
-        <!-- Right Panel: Score -->
+        <!-- 오른쪽 패널: 점수 및 정보 -->
         <div class="panel right-panel">
             <div class="score-box">
                 <h2>SCORE</h2>
@@ -61,6 +81,8 @@
             </div>
         </div>
     </div>
+
+    <!-- 게임 로직 스크립트 실행 -->
     <script src="game.js"></script>
 </body>
 

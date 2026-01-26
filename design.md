@@ -1,17 +1,39 @@
-### [STEP 2 — DESIGN] (Update: Square Matrices & Grid Size)
+# Design Specifications (Pause Feature)
 
-**1. 아키텍처 설계 (Architecture Design)**
-*   **Frontend-Only SPA**: 별도의 백엔드 없이 HTML5 Canvas와 JavaScript(ES6+)로 동작.
-*   **Data Persistence**: `localStorage`를 사용하여 High Score 데이터를 브라우저에 영구 저장.
+## Overview
+Implement a Pause/Resume functionality triggered by the ESC key, featuring a visual blur effect and a text overlay.
 
-**2. 데이터 명세 (Data Specification) - [UPDATED]**
-*   **Grid Matrix**: `15x30` 2D Array (Modified from 40).
-*   **Tetromino Shapes (Square Matrix Standard)**:
-    *   ... (생략) ...
-    
-**3. 인터페이스 명세 (Interface Specification)**
-*   **UI Layout**:
-    *   Canvas Resolution: `300px` (Width) x `600px` (Height). (20px * 30 rows).
+## UI Design
+### 1. Pause Overlay
+*   **Structure**: A new `div` element (`#pause-overlay`) placed over the game canvas.
+*   **Styling**:
+    *   `position`: absolute (covering the entire game area).
+    *   `backdrop-filter`: `blur(5px)` (creates the fuzzy glass effect).
+    *   `background`: `rgba(0, 0, 0, 0.4)` (dimming).
+    *   `display`: Flexbox (centered content).
+    *   **Visibility**: Toggled via a utility class (`.hidden`).
+*   **Content**:
+    *   Text: "게임을 다시 시작하시려면 엔터를 눌러주세요"
+    *   Font: Consistent with game typography (Neon/Retro style).
 
-**4. 테스트 계획 (Test Plan)**
-*   **Grid Verification**: `game.grid.length`가 30인지 확인.
+## Logic Design (Game Engine)
+### 1. State Management
+*   **New State**: `isPaused` (Boolean).
+*   **Game Loop**:
+    *   In `update()` function: If `isPaused` is true, **return immediately** (skip gravity, input processing, and rendering).
+    *   Use `cancelAnimationFrame` vs `early return`: `early return` is simpler for resuming without state loss.
+
+### 2. Input Handling (`handleKeyPress`)
+*   **ESC Key**:
+    *   If `gameOver`: No change (or keep as Quit). -> *Req says "Game Over -> Pause" replacement, but what if partially Game Over?*
+        *   CLARIFICATION: User said "Replace ESC Game Over with Pause".
+        *   Previous Logic: ESC = `gameOver = true`.
+        *   New Logic: ESC = `togglePause()`. `gameOver` is handled only by block collision.
+*   **Enter Key**:
+    *   If `isPaused`: Call `resumeGame()`.
+    *   If `gameOver`: Call `resetGame()`.
+
+## Files to Modify
+1.  **`index.html`**: Add `#pause-overlay`.
+2.  **`style.css`**: Add `.pause-overlay`, `.blur-effect` (or use backdrop-filter directly on overlay).
+3.  **`game.js`**: Add `isPaused`, update `gameLoop`, update `keydown` listener.

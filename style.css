@@ -1,13 +1,21 @@
 :root {
+    /* 전역 색상 변수 정의 (Dark Mode + Neon Theme) */
     --bg-color: #0d1117;
+    /* 메인 배경색 (짙은 남색) */
     --panel-bg: #161b22;
+    /* 패널 배경색 */
     --accent: #58a6ff;
+    /* 강조 색상 (하늘색) */
     --text-primary: #c9d1d9;
+    /* 기본 텍스트 */
     --text-secondary: #8b949e;
+    /* 보조 텍스트 (회색) */
     --grid-line: #30363d;
+    /* 그리드 라인 색상 */
     --modal-bg: rgba(13, 17, 23, 0.95);
+    /* 모달 배경 (반투명) */
 
-    /* Tetromino Colors */
+    /* 테트미노 블록 색상 */
     --color-i: #00f0f0;
     --color-j: #0000f0;
     --color-l: #f0a000;
@@ -19,29 +27,37 @@
     /* Custom 1x5 */
 }
 
+/* 전체 페이지 스타일 */
 body {
     margin: 0;
     background-color: var(--bg-color);
     color: var(--text-primary);
     font-family: 'Outfit', sans-serif;
+    /* 구글 폰트 적용 */
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
+    /* 전체 화면 높이 사용 */
     overflow: hidden;
+    /* 스크롤 방지 */
 }
 
+/* 게임 전체 컨테이너 (레이아웃) */
 .game-container {
     display: flex;
     gap: 20px;
     align-items: flex-start;
     padding: 20px;
     background: radial-gradient(circle at center, #1c2128 0%, #0d1117 100%);
+    /* 배경 그라데이션 */
     border-radius: 20px;
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    /* 그림자 효과 */
     border: 1px solid #30363d;
 }
 
+/* 좌우측 패널 공통 스타일 */
 .panel {
     background-color: var(--panel-bg);
     padding: 20px;
@@ -61,8 +77,10 @@ body {
     letter-spacing: 1px;
 }
 
+/* 메인 게임 보드 컨테이너 */
 .board-container {
     position: relative;
+    /* 모달 위치 잡기 위함 */
     border: 2px solid var(--grid-line);
     border-radius: 4px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
@@ -73,29 +91,21 @@ canvas {
     display: block;
 }
 
+/* 메인 게임 캔버스 (배경 그리드 패턴 포함) */
 #game-canvas {
+    /* CSS로 그리드 선을 그림 */
     background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 30px 30px;
-    /* Cell size */
-    width: 450px;
-    /* 15 * 30 */
-    height: 800px;
-    /* Converted for view height, but logical height is 40 units */
-    /* Wait, 40 * 30 = 1200px. That's too tall for most screens. */
-    /* We should scale it down via CSS or change cell size. */
-    /* Let's adjust logic. 15x40 is high aspect ratio. 
-       If we want it to fit in 800px height, cell size = 20px.
-       15 * 20 = 300px width.
-       40 * 20 = 800px height.
-       This is manageable. */
+    background-size: 20px 20px;
+    /* 셀 크기와 일치 */
+
+    /* 캔버스 크기 - JS 로직(cols*size)과 일치해야 함 */
     width: 300px;
     height: 600px;
 }
 
-/* Update canvas internal resolution in JS to match CSS or use higher for retina */
-
+/* 점수 표시 박스 */
 .score-box {
     margin-bottom: 20px;
     text-align: center;
@@ -108,6 +118,7 @@ canvas {
     color: var(--accent);
 }
 
+/* 조작 키 안내 */
 .controls-hint {
     margin-top: auto;
     font-size: 0.8rem;
@@ -120,7 +131,7 @@ canvas {
     margin: 5px 0;
 }
 
-/* Modal */
+/* 게임 오버 모달 (오버레이) */
 .modal {
     position: absolute;
     top: 0;
@@ -133,12 +144,50 @@ canvas {
     align-items: center;
     z-index: 10;
     backdrop-filter: blur(5px);
+    /* 배경 블러 처리 */
 }
 
+/* 일시 정지 오버레이 */
+#pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* 반투명 배경 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    /* 모달보다는 아래, 캔버스보다는 위 */
+    backdrop-filter: blur(5px);
+    /* 배경 블러 효과 */
+}
+
+.pause-message {
+    text-align: center;
+    color: var(--text-primary);
+    text-shadow: 0 0 10px var(--accent);
+}
+
+.pause-message h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.pause-message p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* 유틸리티 클래스: 숨김 */
 .hidden {
     display: none !important;
 }
 
+/* 모달 내용 박스 */
 .modal-content {
     background: var(--panel-bg);
     padding: 30px;
@@ -155,6 +204,7 @@ canvas {
     margin-top: 0;
 }
 
+/* Top 5 리스트 스타일 */
 #top-scores {
     list-style: none;
     padding: 0;
@@ -169,6 +219,7 @@ canvas {
     border-bottom: 1px solid var(--grid-line);
 }
 
+/* 이름 입력 인풋 */
 input {
     background: #0d1117;
     border: 1px solid var(--grid-line);
@@ -178,6 +229,7 @@ input {
     margin-right: 5px;
 }
 
+/* 버튼 스타일 */
 button {
     background: var(--accent);
     color: white;
@@ -198,6 +250,7 @@ button:hover {
     color: var(--text-secondary);
 }
 
+/* 키보드 키 시각화 (작은 박스) */
 .key {
     background: #30363d;
     padding: 2px 6px;
