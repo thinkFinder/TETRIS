@@ -1,7 +1,7 @@
 # Tetris Game Operation Manual
 
 ### 1. 개요
-본 문서는 KG ICT 프로세스에 따라 개발된 웹 기반 테트리스 게임의 최종 산출물 설명서입니다.
+본 문서는 표준 개발 프로세스에 따라 개발된 웹 기반 테트리스 게임의 최종 산출물 설명서입니다.
 
 ### 2. 아키텍처 및 구현 (Architecture)
 *   **Tech Stack**: HTML5, Vanilla CSS3 (Premium Dark Theme), JavaScript (ES6+).
